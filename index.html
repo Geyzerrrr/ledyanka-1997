@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#132d49">
+<title>Ледянка · Зима 1997</title>
+<link rel="preload" href="img/dvor.webp" as="image">
+<link rel="stylesheet" href="main.css">
+</head>
+<body data-state="home">
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true"><defs>
+<symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3ZM16 8Q20 12 16 16M19 5Q26 12 19 19"/></symbol>
+<symbol id="silent" viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3ZM16 9L22 15M22 9L16 15"/></symbol>
+<symbol id="large" viewBox="0 0 24 24"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/></symbol>
+<symbol id="small" viewBox="0 0 24 24"><path d="M9 4V9H4M15 4V9H20M4 15H9V20M15 20V15H20"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5V19M16 5V19"/></symbol>
+<symbol id="cup" viewBox="0 0 24 24"><path d="M6 3H18V9Q18 15 12 16Q6 15 6 9ZM6 5H2Q2 12 7 12M18 5H22Q22 12 17 12M12 16V20M8 21H16"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><g transform="rotate(22 12 12)"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 19H13"/></g><path d="M3 4L1 9M21 20L23 15"/></symbol>
+<symbol id="flake" viewBox="0 0 24 24"><path id="arm" d="M12 1V23M9 4L12 7 15 4M9 20L12 17 15 20"/><use href="#arm" transform="rotate(60 12 12)"/><use href="#arm" transform="rotate(-60 12 12)"/></symbol>
+</defs></svg>
+<canvas id="stage" aria-label="Спуск на ледянке по снежному двору"></canvas>
+<div id="tint"></div>
+<header>
+<div id="best"><svg><use href="#cup"/></svg><div>Рекорд<strong id="record">0 м</strong></div></div>
+<div id="meter"><b id="speed">0</b> км/ч</div>
+<div class="space"></div>
+<button id="sound" class="icon" aria-label="Выключить звук"><svg><use href="#speaker"/></svg></button>
+<button id="expand" class="icon" aria-label="На весь экран"><svg><use href="#large"/></svg></button>
+<button id="hold" class="icon" aria-label="Пауза"><svg><use href="#pause"/></svg></button>
+</header>
+<main id="home">
+<div id="mark">
+<div class="season"><i></i><svg><use href="#flake"/></svg>ЗИМА 1997<svg><use href="#flake"/></svg><i></i></div>
+<h1 aria-label="Ледянка"><svg viewBox="0 0 760 212" aria-hidden="true">
+<defs>
+<linearGradient id="cream" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#ffe8b5"/></linearGradient>
+<path id="arc" d="M46 179Q376 116 714 179"/>
+<text id="logo" font-family="Oswald" font-weight="700" font-size="151" letter-spacing="1"><textPath href="#arc" textLength="669" lengthAdjust="spacingAndGlyphs">ЛЕДЯНКА</textPath></text>
+</defs>
+<g stroke-linejoin="round" transform="translate(13 -2) skewX(-5)">
+<use href="#logo" y="10" stroke="#102740" stroke-width="17" fill="#112841"/>
+<use href="#logo" y="8" stroke="#af3425" stroke-width="9" fill="#c73727"/>
+<use href="#logo" stroke="#1f3347" stroke-width="6" fill="#17334b"/>
+<use href="#logo" fill="url(#cream)"/>
+</g>
+<path fill="#ffd784" d="M40 56Q38 75 23 76Q39 78 40 96Q42 78 57 76Q42 74 40 56M726 113Q723 137 705 138Q723 139 726 163Q729 139 747 138Q729 136 726 113M675 32Q674 45 663 46Q674 48 675 61Q677 48 687 46Q677 44 675 32"/>
+</svg></h1></div>
+<div id="startBox">
+<button class="action" id="start" disabled><svg viewBox="0 0 24 24"><path d="M6 4L20 12L6 20Z" fill="currentColor" stroke-width="3"/></svg><span>ЗАГРУЗКА</span></button>
+<button class="link" id="guide"><span>?</span>Как играть</button>
+</div>
+</main>
+<section id="run">
+<div id="trail"><div id="dist">0 / 660 м</div><div id="line"><div id="progress"></div></div></div>
+<div id="warn" role="status"></div>
+<div id="pad">
+<div><button data-dir="left" aria-label="Влево"><svg viewBox="0 0 24 24"><path d="M15 5L8 12L15 19"/></svg></button><button data-dir="right" aria-label="Вправо"><svg viewBox="0 0 24 24"><path d="M9 5L16 12L9 19"/></svg></button></div>
+<div><button data-dir="brake">Тормоз</button><button data-dir="fast">Разгон</button></div>
+</div>
+<div id="keys"><kbd>←</kbd><kbd>→</kbd> Рулить <kbd>↑</kbd> Разгон <kbd>↓</kbd> Тормоз</div>
+</section>
+<section id="panel" role="dialog" aria-modal="true" aria-labelledby="heading" hidden>
+<article><div id="poster"></div>
+<div class="eyebrow" id="label"></div>
+<h2 id="heading"></h2>
+<div id="result"></div>
+<div id="instructions">
+<p>Проедь 660 метров до ларька с пончиками. Одно столкновение — и бабушка зовёт домой.</p>
+<div class="row"><b>← →</b>Объезжай препятствия</div>
+<div class="row"><b>↑</b>Наклонись вперёд для разгона</div>
+<div class="row"><b>↓</b>Тормози пятками</div>
+<p class="small" id="detail">Подойдут и клавиши WASD. Пробел — пауза. Если на льду появится красная мишень, туда прилетит снежок.</p>
+</div>
+<button id="tilt"><svg><use href="#phone"/></svg><span>Управлять наклоном</span></button>
+<p class="small" id="tiltStatus" aria-live="polite"></p>
+<button class="action" id="ok">ПОЕХАЛИ!</button>
+<button class="link" id="back">В меню</button>
+</article>
+</section>
+<script src="engine.js"></script><script src="game.js"></script>
+</body></html>
